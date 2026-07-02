@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hành trình giải cứu Vương quốc Ngôn ngữ</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f4f7f6; display: flex; justify-content: center; padding: 20px; }
+        .game-container { background: white; width: 100%; max-width: 600px; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .question { font-size: 1.2rem; margin-bottom: 20px; color: #333; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .option-btn:hover { background: #e8f5e9; border-color: #4caf50; }
+        .feedback { font-weight: bold; margin-top: 15px; padding: 10px; border-radius: 5px; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="game-container" id="game">
+    <div id="question-box">
+        <div class="question" id="q-text">Đang tải câu hỏi...</div>
+        <div id="options"></div>
+    </div>
+    <div id="feedback" class="feedback"></div>
+</div>
+
+<script>
+    // Đây là cấu trúc dữ liệu để nạp toàn bộ câu hỏi sau này
+    const questions = [
+        { q: "The pagoda was originally constructed in the 16th century.", type: "tf", a: "T" },
+        { q: "In 1995, I went back to Viet Nam after 30 years and to my ____, the population was three times higher.", type: "mc", options: ["A. surprise", "B. surprises", "C. surprised", "D. surprising"], a: "A" }
+    ];
+
+    let current = 0;
+    function loadQuestion() {
+        const q = questions[current];
+        document.getElementById('q-text').innerText = q.q;
+        const optDiv = document.getElementById('options');
+        optDiv.innerHTML = '';
+        
+        if(q.type === 'tf') {
+            ['Đúng', 'Sai'].forEach(t => {
+                let btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = t;
+                btn.onclick = () => check(t === 'Đúng' ? 'T' : 'F');
+                optDiv.appendChild(btn);
+            });
+        } else {
+            q.options.forEach(o => {
+                let btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = o;
+                btn.onclick = () => check(o.substring(0, 1));
+                optDiv.appendChild(btn);
+            });
+        }
+    }
+
+    function check(ans) {
+        const fb = document.getElementById('feedback');
+        fb.style.display = 'block';
+        fb.innerText = (ans === questions[current].a) ? "Chính xác! 🌟" : "Chưa đúng rồi, đáp án là " + questions[current].a;
+        setTimeout(() => { current++; if(current < questions.length) loadQuestion(); else alert("Hoàn thành!"); }, 2000);
+    }
+
+    loadQuestion();
+</script>
+</body>
+</html>
